@@ -1,0 +1,16 @@
+.table-responsive {
+  overflow-x: auto;
+}
+
+.admin-card {
+  background: #111;
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-admin {
+  background: #0b0b0b;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 100vh;
+}

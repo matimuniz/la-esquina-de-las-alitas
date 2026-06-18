@@ -1,0 +1,19 @@
+.menu-filters button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 999px;
+  margin-right: 10px;
+  transition: all 0.3s ease;
+}
+
+.menu-filters button.active,
+.menu-filters button:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.hidden {
+  display: none !important;
+}

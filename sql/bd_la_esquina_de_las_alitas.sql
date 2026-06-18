@@ -1,0 +1,154 @@
+CREATE DATABASE IF NOT EXISTS bd_la_esquina_de_las_alitas;
+USE bd_la_esquina_de_las_alitas;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  apellido VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  rol ENUM('Administrador','Cliente') NOT NULL DEFAULT 'Cliente',
+  estado ENUM('Activo','Inactivo') NOT NULL DEFAULT 'Activo',
+  telefono VARCHAR(20) DEFAULT NULL,
+  direccion TEXT DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS clientes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  nombre VARCHAR(100) NOT NULL,
+  apellido VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  telefono VARCHAR(20) DEFAULT NULL,
+  direccion TEXT DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS empleados (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  apellido VARCHAR(100) NOT NULL,
+  cargo VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  telefono VARCHAR(20) DEFAULT NULL,
+  salario DECIMAL(10,2) DEFAULT 0.00,
+  estado ENUM('Activo','Inactivo') NOT NULL DEFAULT 'Activo'
+);
+
+CREATE TABLE IF NOT EXISTS categorias (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  descripcion TEXT DEFAULT NULL,
+  estado ENUM('Activo','Inactivo') NOT NULL DEFAULT 'Activo'
+);
+
+CREATE TABLE IF NOT EXISTS productos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  categoria_id INT NOT NULL,
+  nombre VARCHAR(150) NOT NULL,
+  descripcion TEXT DEFAULT NULL,
+  precio DECIMAL(10,2) NOT NULL,
+  imagen VARCHAR(255) DEFAULT 'img/productos/default.jpg',
+  stock INT NOT NULL DEFAULT 0,
+  destacado TINYINT(1) NOT NULL DEFAULT 0,
+  estado ENUM('Activo','Inactivo') NOT NULL DEFAULT 'Activo',
+  FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS pedidos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  cliente_id INT DEFAULT NULL,
+  fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  subtotal DECIMAL(10,2) NOT NULL,
+  iva DECIMAL(10,2) NOT NULL,
+  total DECIMAL(10,2) NOT NULL,
+  metodo_pago VARCHAR(50) DEFAULT 'Efectivo',
+  estado ENUM('Pendiente','Preparando','En camino','Entregado','Cancelado') NOT NULL DEFAULT 'Pendiente',
+  direccion_entrega TEXT DEFAULT NULL,
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+  FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS detalle_pedidos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  pedido_id INT NOT NULL,
+  producto_id INT NOT NULL,
+  cantidad INT NOT NULL,
+  precio_unitario DECIMAL(10,2) NOT NULL,
+  subtotal DECIMAL(10,2) NOT NULL,
+  FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE,
+  FOREIGN KEY (producto_id) REFERENCES productos(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS ventas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  pedido_id INT NOT NULL,
+  total DECIMAL(10,2) NOT NULL,
+  fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS facturas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  pedido_id INT NOT NULL,
+  numero_factura VARCHAR(50) NOT NULL UNIQUE,
+  fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  subtotal DECIMAL(10,2) NOT NULL,
+  iva DECIMAL(10,2) NOT NULL,
+  total DECIMAL(10,2) NOT NULL,
+  FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS pagos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  pedido_id INT NOT NULL,
+  factura_id INT DEFAULT NULL,
+  monto DECIMAL(10,2) NOT NULL,
+  metodo VARCHAR(50) NOT NULL,
+  estado ENUM('Pendiente','Pagado','Rechazado') NOT NULL DEFAULT 'Pendiente',
+  fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE,
+  FOREIGN KEY (factura_id) REFERENCES facturas(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS contactos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL,
+  telefono VARCHAR(20) DEFAULT NULL,
+  mensaje TEXT NOT NULL,
+  fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  estado ENUM('Nuevo','Leido') NOT NULL DEFAULT 'Nuevo'
+);
+
+INSERT IGNORE INTO categorias (nombre, descripcion) VALUES
+('Alitas', 'Variedad de alitas BBQ y especiales'),
+('Acompañamientos', 'Papas, nuggets y entradas'),
+('Hamburguesas', 'Hamburguesas gourmet y clásicas'),
+('Bebidas', 'Bebidas frías y refrescos'),
+('Postres', 'Postres dulces para terminar');
+
+INSERT IGNORE INTO productos (categoria_id, nombre, descripcion, precio, imagen, stock, destacado, estado) VALUES
+(1, '6 Alitas BBQ', '6 alitas con salsa BBQ clásica.', 7.50, 'img/productos/alitas6.jpg', 50, 1, 'Activo'),
+(1, '12 Alitas BBQ', '12 alitas con salsa BBQ artesanal.', 14.00, 'img/productos/alitas12.jpg', 40, 1, 'Activo'),
+(1, '18 Alitas BBQ', '18 alitas con salsa BBQ y toque ahumado.', 20.00, 'img/productos/alitas18.jpg', 30, 1, 'Activo'),
+(1, '24 Alitas BBQ', '24 alitas para compartir en familia.', 26.00, 'img/productos/alitas24.jpg', 25, 1, 'Activo'),
+(2, 'Papas Fritas', 'Papas fritas clásicas con sal.', 4.50, 'img/productos/papas.jpg', 30, 0, 'Activo'),
+(2, 'Papas con Queso', 'Papas con queso derretido.', 6.50, 'img/productos/papas_queso.jpg', 25, 0, 'Activo'),
+(3, 'Hamburguesa Clásica', 'Carne, queso y tomate.', 8.00, 'img/productos/hamburguesa.jpg', 20, 0, 'Activo'),
+(4, 'Coca-Cola', 'Refresco de 500 ml.', 2.50, 'img/productos/coca.jpg', 50, 0, 'Activo'),
+(5, 'Brownie', 'Brownie de chocolate caliente.', 4.00, 'img/productos/brownie.jpg', 15, 0, 'Activo');
+
+INSERT IGNORE INTO usuarios (nombre, apellido, email, password, rol, estado, telefono, direccion) VALUES
+('Admin', 'General', 'admin@laesquinadelasalitas.com', 'admin123', 'Administrador', 'Activo', '0999999999', 'Guayaquil'),
+('Carlos', 'Mendoza', 'cliente@laesquinadelasalitas.com', 'cliente123', 'Cliente', 'Activo', '0988888888', 'Guayaquil');
+
+INSERT IGNORE INTO clientes (usuario_id, nombre, apellido, email, telefono, direccion) VALUES
+(2, 'Carlos', 'Mendoza', 'cliente@laesquinadelasalitas.com', '0988888888', 'Guayaquil');
+
+INSERT IGNORE INTO empleados (nombre, apellido, cargo, email, telefono, salario, estado) VALUES
+('María', 'López', 'Cajera', 'maria@laesquinadelasalitas.com', '0977777777', 550.00, 'Activo'),
+('José', 'Ramírez', 'Chef', 'jose@laesquinadelasalitas.com', '0966666666', 700.00, 'Activo');

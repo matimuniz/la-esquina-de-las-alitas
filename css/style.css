@@ -1,0 +1,245 @@
+:root {
+  --bg: #0f0f0f;
+  --surface: #151515;
+  --surface-2: #1d1d1d;
+  --text: #f7f7f7;
+  --muted: #bdbdbd;
+  --primary: #d62828;
+  --secondary: #fcbf49;
+  --accent: #ffef5b;
+  --success: #2ecc71;
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(180deg, #0f0f0f, #171717);
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+img {
+  max-width: 100%;
+}
+
+section {
+  padding: 80px 0;
+}
+
+.main-header {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text) !important;
+  font-weight: 700;
+}
+
+.logo-img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+}
+
+.nav-link {
+  color: var(--text) !important;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--secondary) !important;
+}
+
+.cart-btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  position: relative;
+  text-decoration: none;
+}
+
+.cart-btn span {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--secondary);
+  color: #000;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.75rem;
+}
+
+.hero-section {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+    url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=80') center/cover;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  font-weight: 800;
+}
+
+.hero-content p {
+  color: var(--muted);
+  max-width: 650px;
+}
+
+.btn-primary-custom,
+.btn-secondary-custom {
+  padding: 13px 22px;
+  border-radius: 999px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary-custom {
+  background: linear-gradient(90deg, var(--primary), #ff4d4d);
+  color: #fff;
+  border: none;
+}
+
+.btn-secondary-custom {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #fff;
+}
+
+.btn-primary-custom:hover,
+.btn-secondary-custom:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.card-custom {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-custom:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.card-body-custom {
+  padding: 18px;
+}
+
+.featured-card img,
+.product-card img,
+.gallery-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.badge-custom {
+  background: var(--secondary);
+  color: #000;
+  font-weight: 700;
+}
+
+.promo-banner {
+  background: linear-gradient(90deg, var(--primary), #7a0000);
+  padding: 22px;
+  border-radius: var(--radius);
+}
+
+.site-footer {
+  background: #080808;
+  padding: 48px 0 20px;
+  border-top: 1px solid var(--border);
+}
+
+.social-links a {
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface);
+  margin: 0 6px;
+}
+
+.social-links a:hover {
+  background: var(--primary);
+}
+
+.form-control,
+.form-select,
+.form-check-input {
+  background: #111;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.table-dark-custom {
+  background: var(--surface);
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.product-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, var(--surface), #222);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+}
+
+.weather-card,
+.recipe-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+}
